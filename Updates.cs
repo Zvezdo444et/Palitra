@@ -12,8 +12,9 @@ using System.Windows.Threading;
 
 [assembly: AssemblyTitle("Палитра")]
 [assembly: AssemblyProduct("Palitra")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 internal sealed class Updates
 {
@@ -43,7 +44,7 @@ internal sealed class Updates
     }
     internal static async Task<Version> Latest()
     {
-        System.Net.ServicePointManager.SecurityProtocol=System.Net.SecurityProtocolType.SystemDefault;
+        System.Net.ServicePointManager.SecurityProtocol=System.Net.SecurityProtocolType.Tls12;
         using(var client=new HttpClient(new HttpClientHandler {AllowAutoRedirect=false,UseCookies=false})) {
             client.Timeout=TimeSpan.FromSeconds(10);
             client.MaxResponseContentBufferSize=1024*1024;
