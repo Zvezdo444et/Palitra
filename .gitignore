@@ -1,0 +1,7 @@
+/work/
+*.exe
+*.dll
+*.ico
+*.zip
+*.pdb
+.vs/

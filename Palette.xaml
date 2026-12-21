@@ -1,0 +1,255 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Палитра" Width="836" Height="671" MinWidth="660" MinHeight="520"
+ WindowStartupLocation="CenterScreen" Background="#141519" Foreground="#F6F7FB"
+ UseLayoutRounding="True" FontFamily="Segoe UI" FontSize="14" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Sub" Color="#A8ACB7"/>
+  <Style TargetType="TextBox">
+   <Setter Property="Foreground" Value="#F8F9FC"/><Setter Property="CaretBrush" Value="White"/>
+   <Setter Property="Background" Value="#212329"/><Setter Property="BorderBrush" Value="#373940"/>
+   <Setter Property="Height" Value="43"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="TextAlignment" Value="Center"/><Setter Property="FontFamily" Value="Consolas"/>
+   <Setter Property="FontSize" Value="17"/><Setter Property="SelectionBrush" Value="#557F8B"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="TextBox">
+      <Border x:Name="Box" CornerRadius="8" BorderThickness="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
+       <ScrollViewer x:Name="PART_ContentHost" Margin="4,0" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#7E828F"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#9DECDC"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#EBEDF4"/><Setter Property="Background" Value="#26282F"/>
+   <Setter Property="BorderBrush" Value="#36383F"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Grid>
+       <Border x:Name="Body" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9">
+        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+       </Border>
+       <Border x:Name="Film" Background="Transparent" CornerRadius="9"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Film" Property="Background" Value="#20FFFFFF"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Film" Property="Background" Value="#31000000"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".46"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Field" TargetType="TextBlock">
+   <Setter Property="Foreground" Value="{StaticResource Sub}"/><Setter Property="FontSize" Value="12"/>
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="2,0,0,6"/>
+  </Style>
+  <Style TargetType="Slider">
+   <Setter Property="Height" Value="28"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Slider">
+     <Grid x:Name="Scale" Background="Transparent">
+      <Grid.Resources>
+       <Style TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template"><Setter.Value>
+         <ControlTemplate TargetType="RepeatButton">
+          <Grid Background="Transparent">
+           <Border Height="5" Margin="-3,0" CornerRadius="2" Background="{TemplateBinding Background}"/>
+          </Grid>
+         </ControlTemplate>
+        </Setter.Value></Setter>
+       </Style>
+      </Grid.Resources>
+      <Track x:Name="PART_Track" VerticalAlignment="Center" Height="26">
+       <Track.DecreaseRepeatButton>
+        <RepeatButton Command="Slider.DecreaseLarge" Background="#88E3C9"/>
+       </Track.DecreaseRepeatButton>
+       <Track.Thumb>
+        <Thumb Width="18">
+         <Thumb.Template>
+          <ControlTemplate TargetType="Thumb">
+           <Ellipse Width="17" Height="17" Fill="#F6FAFB" StrokeThickness="1" Stroke="#D5DFE5"/>
+          </ControlTemplate>
+         </Thumb.Template>
+        </Thumb>
+       </Track.Thumb>
+       <Track.IncreaseRepeatButton>
+        <RepeatButton Command="Slider.IncreaseLarge" Background="#434650"/>
+       </Track.IncreaseRepeatButton>
+      </Track>
+     </Grid>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Scale" Property="Opacity" Value=".38"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="RadioButton">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#C5C9D3"/>
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Height" Value="36"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="RadioButton">
+     <Border x:Name="ModeBg" CornerRadius="7" Background="Transparent">
+      <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ModeBg" Property="Background" Value="#2B2C32"/></Trigger>
+      <Trigger Property="IsChecked" Value="True"><Setter TargetName="ModeBg" Property="Background" Value="#26433F"/><Setter Property="Foreground" Value="#97F2D8"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="CheckBox">
+   <Setter Property="Foreground" Value="#D2D5DD"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="CheckBox">
+     <StackPanel Orientation="Horizontal">
+      <Grid Width="30" Height="17" Margin="0,1,9,0">
+       <Border x:Name="Track" Background="#464951" CornerRadius="9"/>
+       <Ellipse x:Name="Thumb" Height="11" Width="11" Fill="White" HorizontalAlignment="Left" Margin="3,0"/>
+      </Grid>
+      <ContentPresenter VerticalAlignment="Center"/>
+     </StackPanel>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="#8EE4C8"/><Setter TargetName="Thumb" Property="Fill" Value="#152822"/><Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/></Trigger>
+      <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="White"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <Viewbox Stretch="Uniform">
+  <Grid Width="820" Height="628" x:Name="Surface" Background="#141519">
+   <Grid Margin="28,0">
+    <Grid.RowDefinitions>
+     <RowDefinition x:Name="HeaderRow" Height="74"/><RowDefinition Height="242"/><RowDefinition x:Name="ColorsRow" Height="84"/><RowDefinition x:Name="ModesRow" Height="50"/>
+     <RowDefinition x:Name="SlidersRow" Height="50"/><RowDefinition x:Name="PrefsRow" Height="48"/><RowDefinition x:Name="FinalRow" Height="80"/>
+    </Grid.RowDefinitions>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Grid Width="39" Height="34" Margin="0,1,11,0">
+      <Path Data="M 1,27 L 10,5 L 17,5 L 8,27 Z" Fill="#FF8595"/>
+      <Path Data="M 11,27 L 20,5 L 27,5 L 18,27 Z" Fill="#79EBD0"/>
+      <Path Data="M 21,27 L 30,5 L 37,5 L 28,27 Z" Fill="#929CFF"/>
+     </Grid>
+     <TextBlock Text="Палитра" FontSize="23" FontWeight="SemiBold" Padding="0,1,4,3" VerticalAlignment="Center"/>
+    </StackPanel>
+    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+     <TextBlock x:Name="VersionText" FontSize="13" Foreground="{StaticResource Sub}" VerticalAlignment="Center" Margin="0,0,13,0"/>
+     <Button x:Name="Update" Height="33" FontSize="13" ToolTip="Проверить обновления на GitHub">
+      <StackPanel Margin="12,0" Orientation="Horizontal">
+       <Path Width="15" Height="15" Stretch="Uniform" Stroke="#79EBD0" StrokeThickness="1.6" StrokeLineJoin="Round"
+             Data="M 14,6 A 6.2,6.2 0 1 0 14,10 M 14,1 L 14,6 L 9,6" Margin="0,0,8,0"/>
+       <TextBlock x:Name="UpdateLabel" Text="Проверить обновления" VerticalAlignment="Center"/>
+      </StackPanel>
+     </Button>
+    </StackPanel>
+
+    <Grid Grid.Row="1">
+     <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="356"/><ColumnDefinition Width="30"/><ColumnDefinition Width="378"/>
+     </Grid.ColumnDefinitions>
+     <Grid>
+      <Grid x:Name="FieldHost" Height="200" VerticalAlignment="Top"/>
+      <Grid x:Name="HueHost" Height="30" VerticalAlignment="Bottom"/>
+     </Grid>
+     <Grid Grid.Column="2">
+      <Border VerticalAlignment="Top" Height="149" Background="#0C0D10" CornerRadius="12" BorderBrush="#2A2B32" BorderThickness="1" ClipToBounds="True">
+       <Grid x:Name="PreviewHost" ToolTip="Предпросмотр цвета на клавиатуре"/>
+      </Border>
+      <Grid VerticalAlignment="Bottom" Margin="0,0,0,4">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="128"/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <StackPanel>
+        <TextBlock Text="HEX" Style="{StaticResource Field}"/>
+        <TextBox x:Name="Hex" CharacterCasing="Upper" ToolTip="Например, #32F7B5" AutomationProperties.Name="Код HEX"/>
+       </StackPanel>
+       <StackPanel Grid.Column="1" Margin="10,0,0,0">
+        <TextBlock Text="R" Foreground="#FF939A" Style="{StaticResource Field}"/>
+        <TextBox x:Name="Red" ToolTip="Красный, от 0 до 255" AutomationProperties.Name="Красный"/>
+       </StackPanel>
+       <StackPanel Grid.Column="2" Margin="10,0,0,0">
+        <TextBlock Text="G" Foreground="#78DFB2" Style="{StaticResource Field}"/>
+        <TextBox x:Name="Green" ToolTip="Зелёный, от 0 до 255" AutomationProperties.Name="Зелёный"/>
+       </StackPanel>
+       <StackPanel Grid.Column="3" Margin="10,0,0,0">
+        <TextBlock Text="B" Foreground="#93ADFF" Style="{StaticResource Field}"/>
+        <TextBox x:Name="Blue" ToolTip="Синий, от 0 до 255" AutomationProperties.Name="Синий"/>
+       </StackPanel>
+      </Grid>
+     </Grid>
+    </Grid>
+
+    <Grid Grid.Row="2" Margin="0,4,0,0">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="106"/><ColumnDefinition Width="470"/><ColumnDefinition Width="188"/></Grid.ColumnDefinitions>
+     <TextBlock x:Name="PaletteTitle" Text="Палитра" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="16"/>
+     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+      <Button x:Name="Prev" Content="‹" Width="24" Height="34" FontSize="18" ToolTip="Назад"/>
+      <StackPanel x:Name="Swatches" Orientation="Horizontal" Width="414" VerticalAlignment="Center"/>
+      <Button x:Name="Next" Content="›" Width="24" Height="34" FontSize="18" ToolTip="Далее"/>
+     </StackPanel>
+     <Button x:Name="Save" Grid.Column="2" HorizontalAlignment="Right" Height="40" Width="179" Content="＋  Сохранить цвет"/>
+    </Grid>
+    <StackPanel Grid.Row="3" VerticalAlignment="Center">
+     <Grid>
+     <TextBlock Text="Эффект" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="16"/>
+     <Border Margin="106,0,0,0" Background="#1E2026" CornerRadius="10" VerticalAlignment="Center" Padding="4">
+      <UniformGrid Rows="1">
+       <RadioButton x:Name="Mode0" Content="Один цвет" IsChecked="True" ToolTip="Постоянный цвет"/>
+       <RadioButton x:Name="Mode1" Content="Дыхание" ToolTip="Плавное затухание до темноты и обратно"/>
+       <RadioButton x:Name="Mode2" Content="Радуга" ToolTip="Плавный проход по цветовому кругу"/>
+       <RadioButton x:Name="Mode3" Content="Перелив" ToolTip="Плавные переходы между всеми цветами палитры"/>
+       <RadioButton x:Name="Mode4" Content="Смена" ToolTip="Переключение между всеми цветами палитры"/>
+       <RadioButton x:Name="Mode5" Content="Вспышка" ToolTip="Пока держите клавишу, цвет остаётся. Отпустите все клавиши для затухания."/>
+       <RadioButton x:Name="Mode6" Content="Огонь" ToolTip="Неровное мерцание углей и золотистые всполохи"/>
+      </UniformGrid>
+     </Border>
+     </Grid>
+     <Grid x:Name="FlashBar" Margin="0,6,0,0" Visibility="Collapsed">
+      <TextBlock Text="Цвет" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="16"/>
+      <Border Margin="106,0,0,0" Background="#1E2026" CornerRadius="10" VerticalAlignment="Center" Padding="4">
+       <UniformGrid Rows="1">
+        <RadioButton x:Name="Kind0" Content="Один цвет" IsChecked="True" ToolTip="Один выбранный оттенок на все нажатия"/>
+        <RadioButton x:Name="Kind1" Content="Случайный RGB" ToolTip="Новый яркий оттенок при каждом нажатии"/>
+        <RadioButton x:Name="Kind2" Content="Мои цвета" ToolTip="Выбор из отдельного набора вспышек без повторов подряд"/>
+       </UniformGrid>
+      </Border>
+     </Grid>
+    </StackPanel>
+    <Grid Grid.Row="4">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="106"/><ColumnDefinition Width="190"/><ColumnDefinition Width="104"/><ColumnDefinition Width="104"/><ColumnDefinition Width="190"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
+     <TextBlock Text="Яркость" FontSize="14" VerticalAlignment="Center" Foreground="#D2D5DD"/>
+     <Slider Grid.Column="1" x:Name="Light" Minimum="1" Maximum="4" Value="4" TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" VerticalAlignment="Center" AutomationProperties.Name="Яркость"/>
+     <TextBlock Grid.Column="2" x:Name="Power" Margin="13,0,0,0" VerticalAlignment="Center" FontSize="14" Text="4 из 4"/>
+     <TextBlock Grid.Column="3" x:Name="TimeLabel" Text="Период" FontSize="14" VerticalAlignment="Center" Foreground="#D2D5DD"/>
+     <Slider Grid.Column="4" x:Name="Period" Minimum="1" Maximum="20" Value="5" TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" VerticalAlignment="Center" AutomationProperties.Name="Период эффекта в секундах"/>
+     <TextBlock Grid.Column="5" x:Name="Time" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="14" Text="5 с"/>
+    </Grid>
+    <Grid Grid.Row="5" Margin="0,0,0,6">
+     <CheckBox x:Name="Wake" Content="Восстанавливать после сна" IsChecked="True" VerticalAlignment="Center" HorizontalAlignment="Left" ToolTip="Повторно применить режим после пробуждения и разблокировки Windows"/>
+     <CheckBox x:Name="Startup" Content="Запускать с Windows" Margin="400,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" ToolTip="Открывать в трее при входе в Windows"/>
+    </Grid>
+    <Border Grid.Row="6" BorderBrush="#303239" BorderThickness="0,1,0,0">
+     <Grid>
+      <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+       <Border x:Name="Chip" Width="45" Height="45" CornerRadius="10" BorderBrush="#36FFFFFF" BorderThickness="1" Margin="0,0,14,0"/>
+       <StackPanel VerticalAlignment="Center">
+        <TextBlock x:Name="Selected" FontFamily="Consolas" FontSize="19" FontWeight="Bold"/>
+        <TextBlock x:Name="Status" Margin="0,3,0,0" FontSize="13" Foreground="{StaticResource Sub}" MaxWidth="495" TextTrimming="CharacterEllipsis"/>
+       </StackPanel>
+      </StackPanel>
+      <Button x:Name="Apply" HorizontalAlignment="Right" Width="179" Height="46" Background="#97F2D8" Foreground="#121D1A" BorderThickness="0" FontSize="16" Content="Применить" IsDefault="True" ToolTip="Отправить цвет на клавиатуру (Enter)"/>
+     </Grid>
+    </Border>
+   </Grid>
+  </Grid>
+ </Viewbox>
+</Window>
