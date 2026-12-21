@@ -26,7 +26,12 @@ Palitra (Палитра) is a Windows utility for laptops with a single-zone CLE
 
 ## Compatibility
 
-Tested on a THUNDEROBOT 911S with a V150RNJS-HL board running Windows 11 x64. Other revisions, including the 911S Core XD, are experimental. The keyboard lights up as a single zone. White-only and per-key keyboards are unsupported.
+Keyboard lighting control has been tested and confirmed on both laptops.
+
+- **THUNDEROBOT 911S** with the V150RNJS-HL board running Windows 11 x64
+- **THUNDEROBOT 911S Core XD**
+
+Other hardware revisions may differ. The keyboard lights up as a single zone. White-only and per-key keyboards are unsupported.
 
 Keep the manufacturer's keyboard driver installed. The release includes the original CLEVO-signed `InsydeDCHU.dll` as a fallback interface to the installed driver. Palitra checks its signature and SHA-256 digest before loading it. This third-party binary is separate from the source code.
 
